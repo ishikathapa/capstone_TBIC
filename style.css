@@ -1,0 +1,335 @@
+/* ============================================================
+   1. APP LAYOUT & SIDEBAR LOCK (DARK NAVY)
+   ============================================================ */
+.stApp, 
+div[data-testid="stAppViewContainer"], 
+.main {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+}
+
+/* Zero out native header, action elements, and collapse buttons */
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    height: 0rem !important;
+    min-height: 0rem !important;
+    display: none !important;
+}
+
+div[data-testid="stActionButtonElement"],
+#MainMenu,
+header[data-testid="stHeader"] [data-testid="stHeaderActionElements"],
+button[data-testid="stSidebarCollapseButton"],
+button[aria-label="Close sidebar"],
+button[aria-label="Open sidebar"],
+header[data-testid="stHeader"] button {
+    display: none !important;
+}
+
+/* Hard-lock sidebar open (260px fixed width, dark navy background) */
+section[data-testid="stSidebar"] {
+    display: flex !important;
+    visibility: visible !important;
+    transform: none !important;
+    position: relative !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    background-color: #123246 !important;
+    border-right: none !important;
+    top: 0 !important;
+    z-index: 100000 !important;
+}
+
+div[data-testid="stSidebarUserContent"] {
+    padding-top: 2rem !important;
+}
+
+/* Scope sidebar text elements so main content styles do NOT leak into navigation */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] p {
+    color: #E2E8F0 !important;
+}
+
+/* Sidebar Radio Navigation Options */
+section[data-testid="stSidebar"] input[type="radio"] { display: none !important; }
+section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child { display: none !important; }
+
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 6px !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 10px 16px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    width: 100% !important;
+    background-color: transparent !important;
+    border: none !important;
+    transition: background-color 0.2s ease;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] {
+    background-color: #21516B !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"] * {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+
+/* ============================================================
+   2. MAIN CONTENT AREA & GLOBAL FORM LABELS
+   ============================================================ */
+.main .block-container {
+    padding-top: 1rem !important;
+    margin-top: 0rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 100% !important;
+}
+
+/* Form Section Labels & Headings */
+section.main label, 
+section.main .stSelectbox label, 
+section.main .stTextInput label, 
+section.main .stTextArea label {
+    color: #1E293B !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+h3, .stMarkdown h3 {
+    color: #1E293B !important;
+}
+
+/* Text Input & User Avatar */
+div[data-testid="stTextInput"] input {
+    border-radius: 8px !important;
+    border: 1px solid #CBD5E1 !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
+    padding: 8px 14px !important;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #008A90;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+/* Primary Action Buttons (#E06427 Orange) */
+div.stButton > button[kind="primary"], div.stButton > button {
+    background-color: #E06427 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    border: none !important;
+    padding: 10px 20px !important;
+}
+div.stButton > button:hover {
+    background-color: #C8531B !important;
+}
+
+/* Radio Option Text Styling (Main Content Area Only) */
+section.main div[data-testid="stRadio"] label p,
+section.main div[data-testid="stRadio"] label span {
+    color: #0F172A !important;
+    font-weight: 600 !important;
+}
+
+section.main div[data-testid="stRadio"] > label p {
+    color: #0F172A !important;
+    font-weight: 700 !important;
+}
+/* Fix Selectbox Label Font Color (e.g., Publishing Channel) */
+section.main div[data-testid="stSelectbox"] label p {
+    color: #0F172A !important; /* Dark slate text */
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* ============================================================
+   3. EXPANDERS (CHROMADB & GROUNDING PASSAGES)
+   ============================================================ */
+div[data-testid="stExpander"] details summary {
+    background-color: #F1F5F9 !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+}
+
+div[data-testid="stExpander"] details summary p,
+div[data-testid="stExpander"] details summary span {
+    color: #0F172A !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+}
+
+div[data-testid="stExpander"] details summary svg {
+    fill: #0F172A !important;
+    color: #0F172A !important;
+}
+
+div[data-testid="stExpander"] details > div {
+    background-color: #F8FAFC !important;
+    padding: 12px !important;
+    border-radius: 0 0 8px 8px !important;
+}
+
+div[data-testid="stExpander"] div[role="region"],
+div[data-testid="stExpander"] [data-testid="stMarkdownContainer"] * {
+    color: #1E293B !important;
+}
+
+
+/* ============================================================
+   4. CARDS, WORKFLOW BOXES & BADGES
+   ============================================================ */
+.dashboard-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.kpi-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+}
+.kpi-number {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.kpi-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A !important;
+}
+.kpi-sub {
+    font-size: 13px;
+    color: #64748B !important;
+    margin-top: 4px;
+}
+
+.workflow-box {
+    border-radius: 10px;
+    padding: 16px;
+    height: 100%;
+}
+.wf-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.wf-desc {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Badges & Status Pills */
+.badge-audience {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+}
+
+.badge-status {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    text-align: center;
+}
+
+.status-draft { background-color: #F1F5F9; color: #475569; }
+.status-review { background-color: #FEF3C7; color: #B45309; }
+.status-approved { background-color: #D1FAE5; color: #047857; }
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+.pill-draft { background-color: #FFEDD5; color: #C2410C; }
+.pill-review { background-color: #FFEDD5; color: #C2410C; }
+.pill-approved { background-color: #DCFCE7; color: #15803D; }
+
+.alert-callout {
+    background-color: #E6F4F1 !important;
+    border: 1px solid #BCE3DB;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* 1. Fix caption font color inside expanders (e.g., Matches source document...) */
+div[data-testid="stExpander"] [data-testid="stCaptionContainer"] p {
+    color: #475569 !important; /* Medium slate gray for clear visibility */
+    font-weight: 500 !important;
+}
+
+/* 2. Fix Text Area Label font color (e.g., Reviewer Feedback / Revision Notes) */
+section.main div[data-testid="stTextArea"] label p {
+    color: #0F172A !important; /* Dark slate text */
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* ============================================================
+   5. FILE UPLOADER & KNOWLEDGE BASE STYLING
+   ============================================================ */
+div[data-testid="stFileUploader"] {
+    background-color: #F8FAFC !important;
+    border: 2px dashed #CBD5E1 !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+}
+
+div[data-testid="stFileUploader"] section {
+    background-color: transparent !important;
+}
+
+div[data-testid="stFileUploader"] section p,
+div[data-testid="stFileUploader"] section span,
+div[data-testid="stFileUploader"] section small {
+    color: #475569 !important;
+    font-weight: 500 !important;
+}
+
+div[data-testid="stFileUploader"] button {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 6px !important;
+}
