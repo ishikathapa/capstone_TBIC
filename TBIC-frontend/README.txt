@@ -1,0 +1,5 @@
+TBIC frontend prototype
+Open this folder in VS Code. Terminal > New Terminal > python -m http.server 8000. Visit http://localhost:8000.
+Original photos and logo not supplied separately: replace SVG placeholders with approved assets. Home, workshops, get involved, resources and research follow supplied visible screenshots; other pages are provisional scaffolds. Forms validate only; no data sent. Donation, event, download and social destinations require verified links. Sample events are not current listings. Confirm all contact details before deployment. JSON schema is provisional: events/news/resources arrays with items {"title":"...","description":"...","status":"published"}. Only published items render; coordinate with app.py developer. Never put private data in public JSON.
+
+Latest revision: supplied photographs installed on home, workshops, events, team, support, brain injury, resources, research, get involved and donation section. Existing logo retained (not verified against original). Unassigned meeting photo not used. Original arch-shaped crops retained. Other placeholder pages and prototype limitations remain.
