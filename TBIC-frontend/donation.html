@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Donation | TBIC</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f9f9;
+            color: #243746;
+        }
+
+        .donation-header {
+            background: #287f87;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .donation-container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px #00000012;
+            box-sizing: border-box;
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .amount-btn {
+            padding: 18px 10px;
+            border: 2px solid #287f87;
+            border-radius: 8px;
+            background: white;
+            color: #243746;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .amount-btn.active {
+            background: #287f87;
+            color: white;
+        }
+
+        .donation-container label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .donation-container input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #aab5b5;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .donate-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: #a53740;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .donate-btn:hover {
+            background: #842b32;
+        }
+
+        .notice {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .back-link {
+            display: block;
+            padding: 20px;
+            color: #287f87;
+            font-weight: bold;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #243746;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 600px) {
+            .donation-container {
+                margin: 20px 12px;
+                padding: 20px;
+            }
+
+            .amount-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="back-link" href="index.html">
+        ← Back to Home
+    </a>
+
+    <header class="donation-header">
+        <h1>Make a Donation</h1>
+        <p>Support The Brain Injury Community</p>
+        <p>Your generosity helps create a more connected
+           and supportive community.</p>
+    </header>
+
+    <main class="donation-container">
+
+        <h2>Every Dollar Makes a Difference</h2>
+
+        <p>Your support helps provide community activities,
+           peer support and valuable resources for people
+           affected by brain injury.</p>
+
+        <h3>Choose Your Donation Amount (AUD)</h3>
+
+        <div class="amount-options">
+
+            <button type="button" class="amount-btn"
+                onclick="selectAmount(10, this)"
+                aria-pressed="false">$10</button>
+
+            <button type="button" class="amount-btn"
+                onclick="selectAmount(25, this)"
+                aria-pressed="false">$25</button>
+
+            <button type="button" class="amount-btn active"
+                onclick="selectAmount(50, this)"
+                aria-pressed="true">$50</button>
+
+            <button type="button" class="amount-btn"
+                onclick="selectAmount(100, this)"
+                aria-pressed="false">$100</button>
+
+            <button type="button" class="amount-btn"
+                onclick="selectAmount(200, this)"
+                aria-pressed="false">$200</button>
+
+            <button type="button" class="amount-btn"
+                onclick="showCustom(this)"
+                aria-pressed="false">Other</button>
+
+        </div>
+
+        <form id="donationForm">
+
+            <div id="customBox" hidden>
+                <label for="customAmount">
+                    Enter your amount (AUD)
+                </label>
+
+                <input type="number"
+                    id="customAmount"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    oninput="updateCustom()">
+            </div>
+
+            <h3>Your Donation Details</h3>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                autocomplete="name"
+                placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                autocomplete="email"
+                placeholder="Enter your email address" required>
+
+            <button type="submit" class="donate-btn"
+                id="donateButton">
+                Continue with $50 Donation
+            </button>
+
+            <p class="notice">
+                Payment service is not connected yet.
+                No money or personal information is submitted.
+            </p>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+        <hr>
+
+        <h3>Need Help?</h3>
+
+        <p>If you have questions about making a donation,
+           please contact our team.</p>
+
+        <a href="contact.html">Contact Us</a>
+
+    </main>
+
+    <script>
+        let selectedAmount = 50;
+
+        function highlightButton(button) {
+            document.querySelectorAll('.amount-btn')
+                .forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+
+            button.classList.add('active');
+            button.setAttribute('aria-pressed', 'true');
+        }
+
+        function selectAmount(amount, button) {
+            selectedAmount = amount;
+            document.getElementById('customBox').hidden = true;
+            document.getElementById('customAmount').required = false;
+            highlightButton(button);
+            updateButton();
+        }
+
+        function showCustom(button) {
+            highlightButton(button);
+            document.getElementById('customBox').hidden = false;
+            document.getElementById('customAmount').required = true;
+            document.getElementById('customAmount').focus();
+            updateCustom();
+        }
+
+        function updateCustom() {
+            selectedAmount = Number(
+                document.getElementById('customAmount').value
+            );
+            updateButton();
+        }
+
+        function updateButton() {
+            document.getElementById('donateButton').textContent =
+                'Continue with $' +
+                selectedAmount.toFixed(2) +
+                ' Donation';
+        }
+
+        document.getElementById('donationForm')
+            .addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                if (!Number.isFinite(selectedAmount) ||
+                    selectedAmount < 1) {
+                    document.getElementById('message').textContent =
+                        'Please enter a valid donation amount.';
+                    return;
+                }
+
+                document.getElementById('message').textContent =
+                    'Online payments are not available yet. ' +
+                    'Please contact TBIC for donation information.';
+            });
+    </script>
+
+</body>
+</html>
